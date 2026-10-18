@@ -34,13 +34,15 @@ npm test
 
 Playwright covers desktop/mobile layouts, images, links, clipboard success/failure, gallery filtering/lightbox/keyboard focus, FAQ, and navigation. `npm run check` performs Astro and TypeScript diagnostics; there is no separate ESLint setup.
 
-## Vercel deployment (when authorized)
+## Deployment
 
-1. Add this project to your Git provider and import it into Vercel, or use Vercel CLI when ready.
-2. Select **Astro**, project root `.`, build command `npm run build`, output directory `dist`, and Node **24.x**.
-3. Deploy and check the generated preview URL. No environment variables or server adapter are required for this static site.
-4. Add `mc.ashrafsyhmie.my` as the custom domain only when ready. The canonical URL is already configured in `astro.config.mjs`.
+- GitHub: https://github.com/ashrafsyhmie/minecraft-website
+- Production website: https://mc.ashrafsyhmie.my
+- Vercel fallback: https://minecraft-website-ecru.vercel.app
+- Vercel project: `minecraft-website`, connected to the GitHub repository. Pushes to `main` trigger production deployments.
+- Framework: **Astro**, project root `.`, build command `npm run build`, output directory `dist`. No environment variables or server adapter are required.
+- Cloudflare: DNS-only CNAME `mc` → `669268ca68f7ecbd.vercel-dns-017.com`. Vercel handles HTTPS. The canonical URL is configured in `astro.config.mjs`.
 
-**Domain planning:** if this hostname also connects to the Minecraft server, verify the existing game DNS arrangement before following Vercel DNS instructions. A web host and game server cannot simply share conflicting A/CNAME records. Java Minecraft SRV records can route the game connection to a separate server hostname; coordinate this with the server operator. No DNS changes or deployment have been performed.
+**Minecraft connection:** this hostname currently points to the website. No game-server DNS records existed when the website was deployed. Once the game server is ready, configure a Java Minecraft SRV record pointing to its actual host and port if players should use this same address. Website hosting does not host the Minecraft game server.
 
 Configuration updates require a rebuild. The site has no backend, credentials, database, or external community links.
