@@ -1,48 +1,58 @@
-# A little world of our own
+# 🌲 A little world of our own
 
-Static Astro + TypeScript + Tailwind website for **mc.ashrafsyhmie.my**, built from the supplied Stitch screenshot, design guide, and exported HTML. The original reference folder and ZIP are preserved. Native browser interactions keep this page lightweight; React is not needed.
+**Cozy cottages. Shared adventures. One more block before bed.**
 
-## Local development
+Welcome to the home of **Ashraf & Friends** — a little Minecraft survival world for building something together, getting wonderfully lost, and finding our way back to the campfire.
 
-Use Node 22.12+ (Node 24 recommended).
+🏡 **[Step into our world → mc.ashrafsyhmie.my](https://mc.ashrafsyhmie.my)**
+
+![A cozy riverside cottage surrounded by trees at sunset](public/images/cottage.webp)
+
+## 🪵 The kind of world we’re making
+
+Mostly vanilla Minecraft, with a few lightweight mods to make everyday adventures a little nicer. Think shared farms, winding paths between friends’ houses, and expeditions that start with “let’s just see what’s over there.”
+
+No rush. No grand checklist. Just a place to unwind and make memories, one block at a time.
+
+## 🧭 Take a look around
+
+- **Our world** — a peek at the cozy survival experience we’re planning.
+- **The gallery** — cottages, cherry blossoms, glowing caves, and golden sunsets.
+- **How to join** — a simple guide and a handy button to copy the server address.
+- **Rules & FAQ** — a few shared promises to keep this little corner welcoming.
+
+The website feels at home on your phone, too — perfect for planning your next build from the sofa.
+
+## 🌱 Still growing
+
+**Heartwood SMP** is our working name. The final name, Minecraft edition, version, and mod list are still being decided.
+
+The website is live, but that doesn’t mean the game server is ready to join yet. Ask Ashraf about access and setup before packing your inventory.
+
+For now, the gallery uses artwork from our Google Stitch design, and the player counts are clearly marked **demo data**. We’ll make room for our own screenshots and real server updates as the world takes shape.
+
+## 🤝 Around here, we…
+
+- Treat each other with kindness.
+- Ask before borrowing or changing someone else’s builds.
+- Leave room for our neighbors and their ideas.
+- Keep survival fair, and lend a hand when someone needs one.
+
+## 🔨 Want to tinker with the website?
+
+Built with **Astro, TypeScript, and Tailwind CSS**, inspired by our Google Stitch design, and hosted on Vercel.
+
+With Node.js 24 installed, you can run it locally:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-## Content to finalize
+Server details live in `src/data/server.ts`, and gallery captions live in `src/data/gallery.ts`. Images are in `public/images/`. Changes pushed to `main` automatically update the live website.
 
-- `src/data/server.ts`: name, logo, address, edition, version, modpack, game mode, description, capacity, demo/unavailable status, rules, and joining instructions. Heartwood SMP is the **working name from Stitch**.
-- `src/data/status.ts`: the status provider. Demo mode is explicitly labeled everywhere; unavailable mode displays no invented player count. A future live API should validate responses and handle timeouts before supplying this model.
-- `src/data/gallery.ts`: image paths, categories, titles, captions, and accessible descriptions.
-- `public/images/`: locally hosted, WebP-optimized copies of your downloaded Stitch PNGs at their original 1376 × 768 resolution. The source `screen.png` files remain in the four descriptive folders under `public/`: peaceful survival → `cottage.webp`, vibrant biomes → `valley.webp`, deep cave → `cavern.webp`, golden sunset → `lookout.webp`. After replacing a source PNG, regenerate its WebP copy; the website uses the optimized copies. These are design previews, not claimed screenshots of the actual server. Update the hero in `Hero.astro`, about image in `About.astro`, and Open Graph image in `BaseLayout.astro` if their filenames change.
-- `public/favicon.svg`: replaceable tree favicon.
-- `src/styles/global.css`: reference colors, fonts, layout, and responsive styling. Fonts are self-hosted through Fontsource.
+---
 
-The placeholder charter and Java-oriented joining steps should be reviewed once the server setup is finalized. No mod compatibility, whitelist, backup, or cross-play promises are implied.
+**Grab a pickaxe. Brew some tea. There’s a spot by the campfire for you.** 🔥
 
-## Checks
-
-```sh
-npm run format:check
-npm run check
-npm run build
-npx playwright install chromium
-npm test
-```
-
-Playwright covers desktop/mobile layouts, images, links, clipboard success/failure, gallery filtering/lightbox/keyboard focus, FAQ, and navigation. `npm run check` performs Astro and TypeScript diagnostics; there is no separate ESLint setup.
-
-## Deployment
-
-- GitHub: https://github.com/ashrafsyhmie/minecraft-website
-- Production website: https://mc.ashrafsyhmie.my
-- Vercel fallback: https://minecraft-website-ecru.vercel.app
-- Vercel project: `minecraft-website`, connected to the GitHub repository. Pushes to `main` trigger production deployments.
-- Framework: **Astro**, project root `.`, build command `npm run build`, output directory `dist`. No environment variables or server adapter are required.
-- Cloudflare: DNS-only CNAME `mc` → `669268ca68f7ecbd.vercel-dns-017.com`. Vercel handles HTTPS. The canonical URL is configured in `astro.config.mjs`.
-
-**Minecraft connection:** this hostname currently points to the website. No game-server DNS records existed when the website was deployed. Once the game server is ready, configure a Java Minecraft SRV record pointing to its actual host and port if players should use this same address. Website hosting does not host the Minecraft game server.
-
-Configuration updates require a rebuild. The site has no backend, credentials, database, or external community links.
+<sub>A friends’ project. Not an official Minecraft product or affiliated with Mojang or Microsoft.</sub>
