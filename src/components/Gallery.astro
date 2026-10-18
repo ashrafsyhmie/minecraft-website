@@ -1,0 +1,87 @@
+---
+import { Camera, Maximize, X } from '@lucide/astro';
+import { gallery } from '../data/gallery';
+---
+
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="gallery-heading">
+      <div>
+        <p class="eyebrow peach-text">
+          <Camera size={18} />
+          Photographic Memories
+        </p>
+        <h2>Our Little World</h2>
+        <p class="muted">
+          Cozy corners and shared adventures. Design previews until our own
+          screenshots arrive.
+        </p>
+      </div>
+      <div class="gallery-filters" role="group" aria-label="Filter screenshots">
+        {[
+          ['all', 'All'],
+          ['cottages', 'Cottages'],
+          ['nature', 'Nature'],
+          ['underground', 'Underground'],
+        ].map(([value, label]) => (
+          <button
+            type="button"
+            data-filter={value}
+            aria-pressed={value === 'all'}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="gallery-grid">
+      {gallery.map((item) => (
+        <button
+          type="button"
+          class="gallery-card"
+          data-category={item.category}
+          data-gallery
+          data-image={item.image}
+          data-title={item.title}
+          data-description={item.description}
+          data-alt={item.alt}
+          aria-label={`View ${item.title}`}
+        >
+          <img
+            src={item.image}
+            alt={item.alt}
+            width="1376"
+            height="768"
+            loading="lazy"
+          />
+          <span class="image-tag">{item.tag}</span>
+          <span class="gallery-caption">
+            <span class="gallery-title">
+              {item.title}
+              <Maximize size={18} aria-hidden="true" />
+            </span>
+            <span>{item.description}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+    <p class="sr-only" id="gallery-count" aria-live="polite" aria-atomic="true">
+      4 screenshots shown
+    </p>
+  </div>
+  <dialog
+    id="gallery-dialog"
+    aria-labelledby="lightbox-title"
+    aria-describedby="lightbox-description"
+  >
+    <button class="dialog-close" type="button" aria-label="Close image">
+      <X size={24} />
+    </button>
+    <img id="lightbox-image" alt="" />
+    <div class="lightbox-caption">
+      <h3 id="lightbox-title"></h3>
+      <p id="lightbox-description"></p>
+      <span class="tiny muted">Stitch design preview</span>
+    </div>
+  </dialog>
+</section>

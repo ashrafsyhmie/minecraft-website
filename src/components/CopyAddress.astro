@@ -1,0 +1,19 @@
+---
+import { Copy } from '@lucide/astro';
+import { server } from '../data/server';
+interface Props {
+  label?: string;
+  compact?: boolean;
+}
+const { label = 'Copy IP', compact = false } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['copy-button', { compact }]}
+  data-copy={server.address}
+  aria-label={compact ? 'Copy server address' : undefined}
+>
+  <Copy size={16} aria-hidden="true" />
+  {!compact && <span>{label}</span>}
+</button>

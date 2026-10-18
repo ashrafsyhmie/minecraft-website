@@ -1,0 +1,49 @@
+---
+import { Menu, Trees } from '@lucide/astro';
+import { server } from '../data/server';
+import { status } from '../data/status';
+const links = [
+  ['Home', 'home'],
+  ['About', 'about'],
+  ['Gallery', 'gallery'],
+  ['How to Join', 'how-to-join'],
+  ['Server Info', 'server-info'],
+  ['Rules & FAQ', 'rules-and-faq'],
+];
+---
+
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="#home" aria-label={`${server.name} home`}>
+      <img src={server.logo} width="32" height="32" alt="" />
+      <span>
+        <strong>{server.name}</strong>
+        <small>Ashraf & Friends</small>
+      </span>
+    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Toggle navigation"
+    >
+      <Menu size={24} />
+    </button>
+    <nav id="site-nav" aria-label="Main navigation">
+      {links.map(([label, id]) => (
+        <a href={`#${id}`}>{label}</a>
+      ))}
+    </nav>
+    <div class="nav-actions">
+      <span class="nav-status">
+        <i class="status-dot"></i>
+        {status.label}
+      </span>
+      <a class="button copper" href="#how-to-join">
+        Join Server
+      </a>
+      <Trees class="nav-tree" size={24} aria-hidden="true" />
+    </div>
+  </div>
+</header>

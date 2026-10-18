@@ -1,0 +1,51 @@
+---
+import { Compass, ArrowRight, MessageSquare, Check } from '@lucide/astro';
+import { server } from '../data/server';
+import CopyAddress from './CopyAddress.astro';
+---
+
+<section id="how-to-join" class="section raised-section">
+  <div class="container">
+    <div class="section-heading centered">
+      <p class="eyebrow green-text">
+        <Compass size={18} />
+        Expedition Guide
+      </p>
+      <h2>How to Join Our World</h2>
+      <p class="section-intro">
+        A few simple steps to join Ashraf and friends. Final edition, version,
+        and mod requirements will be confirmed here.
+      </p>
+    </div>
+    <ol class="join-grid">
+      {server.joining.map((step, i) => (
+        <li class="join-card">
+          <span class="step-number pixel">{i + 1}</span>
+          <h3 class="pixel">{step.title}</h3>
+          <p>{step.text}</p>
+          {i === 3 && (
+            <>
+              <code>{server.address}</code>
+              <CopyAddress />
+            </>
+          )}
+          <span class="step-hint">
+            <Check size={13} />
+            {step.hint}
+          </span>
+        </li>
+      ))}
+    </ol>
+    <div class="notice">
+      <MessageSquare size={28} class="amber-text" aria-hidden="true" />
+      <p>
+        <strong class="amber-text">Note:</strong> This is a private world for
+        friends. Ask Ashraf about access before connecting. The steps above
+        describe Java Edition; edition support is still being decided.
+      </p>
+      <a class="button" href="#rules">
+        Read Server Rules <ArrowRight size={16} />
+      </a>
+    </div>
+  </div>
+</section>

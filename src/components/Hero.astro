@@ -1,0 +1,100 @@
+---
+import {
+  House,
+  Server,
+  Sparkles,
+  LogIn,
+  Images,
+  Leaf,
+  Puzzle,
+  Users,
+  Pickaxe,
+} from '@lucide/astro';
+import CopyAddress from './CopyAddress.astro';
+import { server } from '../data/server';
+import { status } from '../data/status';
+---
+
+<section id="home" class="hero">
+  <img
+    class="hero-image"
+    src="/images/cottage.webp"
+    alt=""
+    width="1376"
+    height="768"
+    fetchpriority="high"
+  />
+  <div class="hero-shade"></div>
+  <div class="container hero-content">
+    <div class="season-badge">
+      <Sparkles size={14} aria-hidden="true" /> Friends · Vanilla+ Survival
+    </div>
+    <h1 class="pixel">
+      {server.name.split(' ').slice(0, -1).join(' ')}{' '}
+      <span>{server.name.split(' ').at(-1)}</span>
+    </h1>
+    <p class="tagline pixel">
+      <House size={20} aria-hidden="true" /> A little world of our own.
+    </p>
+    <p class="hero-intro">
+      A cozy Minecraft server for friends, where we build, explore, and create
+      unforgettable moments together.
+    </p>
+    <div class="connection-card accent-top">
+      <div class="address-bar">
+        <span class="icon-box">
+          <Server size={24} aria-hidden="true" />
+        </span>
+        <div class="address-text">
+          <span class="eyebrow">Server IP Address</span>
+          <span class="address pixel">{server.address}</span>
+        </div>
+        <CopyAddress />
+      </div>
+      <div class="status-row">
+        <span class="status-pill">
+          <i class="status-dot"></i>
+          {status.label}
+          {status.players !== null &&
+            ` · ${status.players} / ${status.capacity} players`}
+        </span>
+        <span class="muted tiny">
+          {status.demo ? 'Sample data · not live' : 'No live connection'}
+        </span>
+      </div>
+      <div class="metadata">
+        <span>
+          <Leaf size={14} />
+          {server.gameMode}
+        </span>
+        <span>
+          <Puzzle size={14} />
+          Mods: {server.modpack}
+        </span>
+        <span>
+          <Users size={14} />
+          For friends
+        </span>
+        <span>
+          <Pickaxe size={14} />
+          Version: {server.version}
+        </span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#how-to-join" class="button copper">
+        <LogIn size={18} />
+        How to Join World
+      </a>
+      <a href="#gallery" class="button">
+        <Images size={18} />
+        Explore Gallery
+      </a>
+    </div>
+    {server.nameIsPlaceholder && (
+      <p class="placeholder-note">
+        Working name · our world’s name is still growing.
+      </p>
+    )}
+  </div>
+</section>

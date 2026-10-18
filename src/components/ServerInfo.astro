@@ -1,0 +1,91 @@
+---
+import { Activity, Terminal, Users, Info, Flame } from '@lucide/astro';
+import { server } from '../data/server';
+import { status } from '../data/status';
+import CopyAddress from './CopyAddress.astro';
+const metrics = [
+  ['Minecraft Edition', server.edition],
+  ['Minecraft Version', server.version],
+  ['Game Mode', server.gameMode],
+  ['Gameplay', server.gameplay],
+  ['Modpack', server.modpack],
+];
+---
+
+<section id="server-info" class="section">
+  <div class="container">
+    <div class="section-heading centered">
+      <p class="eyebrow green-text">
+        <Activity size={18} />
+        World at a Glance
+      </p>
+      <h2>Server Status & Specs</h2>
+      <p class="muted">
+        {status.demo
+          ? 'Demonstration telemetry below. These numbers are examples, not live server data.'
+          : 'Live telemetry is not connected. Check with Ashraf for availability.'}
+      </p>
+    </div>
+    <div class="telemetry-board accent-top">
+      <div>
+        <div class="panel-heading">
+          <h3>
+            <Terminal size={22} class="green-text" />
+            Connection Details
+          </h3>
+          <span class="status-pill">{status.label}</span>
+        </div>
+        <dl class="metrics">
+          <div>
+            <dt>Server Address</dt>
+            <dd class="metric-address">
+              <span>{server.address}</span>
+              <CopyAddress compact />
+            </dd>
+          </div>
+          {metrics.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="telemetry-note">
+          <Info size={16} />
+          {status.demo
+            ? 'Demo only — a real status API can be connected later.'
+            : 'Status unavailable — no live status API connected.'}
+        </p>
+      </div>
+      <div class="friends-panel">
+        <div class="panel-heading">
+          <h3>
+            <Users size={22} class="peach-text" />
+            Campfire Friends
+          </h3>
+        </div>
+        <div class="player-number">
+          <Flame size={32} class="amber-text" />
+          <strong>
+            {status.players ?? '—'}
+            <span> / {status.capacity ?? 'TBD'}</span>
+          </strong>
+          <span>
+            {status.demo ? 'players online · DEMO' : 'players · unavailable'}
+          </span>
+        </div>
+        <p class="muted">Room for familiar faces and a few more adventures.</p>
+        <div class="capacity-note">
+          <span class="eyebrow">Actual server capacity</span>
+          <strong>{server.maxPlayers ?? 'To be confirmed'}</strong>
+        </div>
+        {status.demo && (
+          <p class="tiny muted">
+            7 / 20 is sample data. No player identities or activity are being
+            tracked.
+          </p>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

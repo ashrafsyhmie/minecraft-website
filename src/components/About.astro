@@ -1,0 +1,73 @@
+---
+import { Trees, Leaf, AudioLines, Users } from '@lucide/astro';
+const features = [
+  {
+    icon: Leaf,
+    title: 'Vanilla at Heart',
+    text: 'Minecraft at its most familiar: cozy bases, community farms, and the joy of a shared adventure.',
+    color: 'green',
+  },
+  {
+    icon: AudioLines,
+    title: 'Lightweight QoL Mods',
+    text: 'A few thoughtful quality-of-life additions, keeping things simple. The final mod list is still being chosen.',
+    color: 'orange',
+  },
+  {
+    icon: Users,
+    title: 'A Close-Knit Community',
+    text: 'A little sanctuary for friends, where every player belongs and every project is respected.',
+    color: 'amber',
+  },
+];
+---
+
+<section id="about" class="section dark-section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow green-text">
+        <Trees size={18} />
+        About Our Community
+      </p>
+      <h2>A Cozy Haven in the Blocks</h2>
+      <p class="section-intro">
+        Built by friends, for friends. No pay-to-win, no corporate spawn hubs —
+        just campfire stories and community builds.
+      </p>
+    </div>
+    <div class="about-grid">
+      <figure class="landscape">
+        <img
+          src="/images/valley.webp"
+          alt="Cherry blossom valley with stone bridges, winding paths, and sunlit mountains"
+          width="1376"
+          height="768"
+          loading="lazy"
+        />
+        <figcaption>
+          <span class="eyebrow peach-text">
+            A glimpse of what could be · Design imagery
+          </span>
+          <h3>The Blossom Creek Trailhead</h3>
+          <p>
+            A little inspiration for the paths, places, and shared adventures
+            we’ll create together.
+          </p>
+        </figcaption>
+      </figure>
+      <div class="feature-list">
+        {features.map(({ icon: Icon, title, text, color }) => (
+          <article class="feature-card">
+            <span class={`icon-box ${color}`}>
+              <Icon size={24} />
+            </span>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

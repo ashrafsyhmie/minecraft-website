@@ -1,0 +1,68 @@
+---
+import { Flame, House } from '@lucide/astro';
+import CopyAddress from './CopyAddress.astro';
+import { server } from '../data/server';
+---
+
+<section class="section campfire">
+  <div class="container centered">
+    <span class="campfire-icon">
+      <Flame size={36} />
+    </span>
+    <h2>The campfire is always lit.</h2>
+    <p class="section-intro">
+      Grab your iron pickaxe, brew some tea, and come build something memorable
+      with us.
+    </p>
+    <CopyAddress label={`Copy Server IP (${server.address})`} />
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#home">
+          <img src={server.logo} width="32" height="32" alt="" />
+          <strong>{server.name}</strong>
+        </a>
+        <p>
+          A cozy sanctuary in the blocks, built with friends. Exploring deep
+          pine canopies, warm hearths, and shared stories under starlit voxel
+          skies.
+        </p>
+        <span class="community-label">
+          <House size={14} />
+          Ashraf & Friends SMP Community
+        </span>
+      </div>
+      <div>
+        <h3>Server Connection</h3>
+        <p>
+          {server.gameMode} · {server.edition} · {server.version}
+        </p>
+        <div class="footer-address">
+          <code>{server.address}</code>
+          <CopyAddress compact />
+        </div>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <nav aria-label="Footer navigation">
+          <a href="#about">About Our World</a>
+          <a href="#gallery">World Gallery</a>
+          <a href="#how-to-join">How to Join & Requirements</a>
+          <a href="#rules-and-faq">Rules & FAQ</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>
+        © {new Date().getFullYear()} {server.name}. Not an official Minecraft
+        product. Not approved by or associated with Mojang or Microsoft.
+      </span>
+      <span>
+        Crafted around the campfire <Flame size={13} />
+      </span>
+    </div>
+  </div>
+</footer>

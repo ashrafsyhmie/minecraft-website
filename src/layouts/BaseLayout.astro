@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/press-start-2p/400.css';
+import { server } from '../data/server';
+const title = `${server.name} — A little world of our own.`;
+const description =
+  'A cozy Minecraft survival world for Ashraf and friends. Build a home, explore together, and make memories, one block at a time.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17130f" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta
+      property="og:image"
+      content={new URL('/images/cottage.webp', Astro.site).href}
+    />
+    <meta
+      property="og:image:alt"
+      content="A cozy Minecraft cottage beside a sunset river"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <slot />
+    <div
+      class="toast"
+      id="copy-feedback"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <script src="../scripts/interactions.ts"></script>
+  </body>
+</html>

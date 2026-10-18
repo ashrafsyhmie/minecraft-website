@@ -1,0 +1,7 @@
+node_modules
+dist
+.astro
+package-lock.json
+stitch_cozy_minecraft_smp_website
+test-results
+playwright-report
