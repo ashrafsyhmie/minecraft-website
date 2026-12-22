@@ -5,3 +5,6 @@ dist/
 test-results/
 playwright-report/
 .env*
+
+# Raw design archives
+*.zip
